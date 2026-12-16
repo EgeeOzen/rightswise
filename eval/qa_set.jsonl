@@ -1,0 +1,38 @@
+{"id": "grad-duration", "question": "How long is the Graduate visa?", "in_scope": true, "doc_id": "graduate-visa", "evidence": "2 years if you apply on or before 31 December 2026", "answer_all": ["2 years", "18 months"]}
+{"id": "grad-phd", "question": "How long can I stay on a Graduate visa if I have a PhD?", "in_scope": true, "doc_id": "graduate-visa", "evidence": "it will last for 3 years", "answer_all": ["3 years"]}
+{"id": "grad-fee", "question": "How much does the Graduate visa application cost?", "in_scope": true, "doc_id": "graduate-visa", "evidence": "pay the £937 application fee", "answer_all": ["£937"]}
+{"id": "grad-ihs", "question": "How much is the healthcare surcharge for a Graduate visa?", "in_scope": true, "doc_id": "graduate-visa", "evidence": "usually £1,035 for each year", "answer_all": ["£1,035"]}
+{"id": "grad-extend", "question": "Can I extend my Graduate visa?", "in_scope": true, "doc_id": "graduate-visa", "evidence": "You cannot extend your Graduate visa", "answer_all": ["cannot extend"]}
+{"id": "grad-selfemployed", "question": "Can I be self-employed on a Graduate visa?", "in_scope": true, "doc_id": "graduate-visa", "evidence": "With a Graduate visa you can", "answer_all": ["self-employed"]}
+{"id": "grad-switch", "question": "Can I switch from a Graduate visa to a Skilled Worker visa?", "in_scope": true, "doc_id": "graduate-visa", "evidence": "you may be able to switch to a different visa, for example a Skilled Worker visa", "answer_all": ["may be able to switch"]}
+{"id": "student-money-london", "question": "How much money do I need per month to show for a Student visa in London?", "in_scope": true, "doc_id": "student-visa", "evidence": "£1,570 per month", "answer_all": ["£1,570"]}
+{"id": "student-money-outside", "question": "How much money do I need per month for a Student visa outside London?", "in_scope": true, "doc_id": "student-visa", "evidence": "£1,203 per month", "answer_all": ["£1,203"]}
+{"id": "student-early", "question": "How early can I apply for a Student visa?", "in_scope": true, "doc_id": "student-visa", "evidence": "The earliest you can apply is 3 months before your course starts", "answer_all": ["3 months"]}
+{"id": "student-decision", "question": "How long does a Student visa decision take if I apply from outside the UK?", "in_scope": true, "doc_id": "student-visa", "evidence": "3 weeks, if you’re outside the UK", "answer_all": ["3 weeks"]}
+{"id": "student-length", "question": "How long can I stay in the UK on a Student visa for a degree course?", "in_scope": true, "doc_id": "student-visa", "evidence": "up to 5 years", "answer_all": ["5 years"]}
+{"id": "student-benefits", "question": "Can I claim benefits on a Student visa?", "in_scope": true, "doc_id": "student-visa", "evidence": "claim public funds (benefits) and pensions", "answer_all": ["public funds"]}
+{"id": "sw-salary", "question": "What is the minimum salary for a Skilled Worker visa?", "in_scope": true, "doc_id": "skilled-worker-visa", "evidence": "salary rate of at least £41,700 per year", "answer_all": ["£41,700"]}
+{"id": "sw-early", "question": "How early can I apply for a Skilled Worker visa before my start date?", "in_scope": true, "doc_id": "skilled-worker-visa", "evidence": "up to 3 months before the day you are due to start work", "answer_all": ["3 months"]}
+{"id": "sw-savings", "question": "How much money do I need to support myself on a Skilled Worker visa?", "in_scope": true, "doc_id": "skilled-worker-visa", "evidence": "at least £1,270 available", "answer_all": ["£1,270"]}
+{"id": "sw-cos", "question": "How long do I have to apply after I get my certificate of sponsorship?", "in_scope": true, "doc_id": "skilled-worker-visa", "evidence": "within 3 months of getting your certificate of sponsorship", "answer_all": ["3 months"]}
+{"id": "tax-allowance", "question": "What is the Personal Allowance for Income Tax?", "in_scope": true, "doc_id": "income-tax-rates", "evidence": "The standard Personal Allowance is £12,570", "answer_all": ["£12,570"]}
+{"id": "tax-basic", "question": "What is the basic rate of Income Tax?", "in_scope": true, "doc_id": "income-tax-rates", "evidence": "Basic rate - Taxable income", "answer_all": ["20%"]}
+{"id": "tax-higher", "question": "What is the higher rate of Income Tax?", "in_scope": true, "doc_id": "income-tax-rates", "evidence": "Higher rate - Taxable income", "answer_all": ["40%"]}
+{"id": "nmw-adult", "question": "What is the National Minimum Wage for someone aged 21 and over?", "in_scope": true, "doc_id": "national-minimum-wage-rates", "evidence": "£12.71", "answer_all": ["£12.71"]}
+{"id": "nmw-young", "question": "What is the minimum wage for 18 to 20 year olds?", "in_scope": true, "doc_id": "national-minimum-wage-rates", "evidence": "£10.85", "answer_all": ["£10.85"]}
+{"id": "holiday-weeks", "question": "How many weeks of paid holiday am I entitled to a year?", "in_scope": true, "doc_id": "holiday-entitlement-rights", "evidence": "legally entitled to 5.6 weeks’ paid holiday a year", "answer_all": ["5.6 weeks"]}
+{"id": "holiday-days", "question": "How many days of annual leave do I get if I work a 5-day week?", "in_scope": true, "doc_id": "holiday-entitlement-rights", "evidence": "at least 28 days’ paid annual leave", "answer_all": ["28 days"]}
+{"id": "ssp-rate", "question": "How much is Statutory Sick Pay per week?", "in_scope": true, "doc_id": "statutory-sick-pay", "evidence": "£123.25 per week", "answer_all": ["£123.25"]}
+{"id": "ssp-length", "question": "For how long can I get Statutory Sick Pay?", "in_scope": true, "doc_id": "statutory-sick-pay", "evidence": "up to 28 weeks", "answer_all": ["28 weeks"]}
+{"id": "pension-total", "question": "What is the minimum total contribution to a workplace pension?", "in_scope": true, "doc_id": "workplace-pensions", "evidence": "Total minimum contribution: 8%", "answer_all": ["8%"]}
+{"id": "pension-delay", "question": "Can my employer delay enrolling me in a workplace pension?", "in_scope": true, "doc_id": "workplace-pensions", "evidence": "delay the date they must enrol you into a pension scheme by up to 3 months", "answer_all": ["3 months"]}
+{"id": "redundancy-service", "question": "How long must I have worked to get statutory redundancy pay?", "in_scope": true, "doc_id": "redundancy-your-rights", "evidence": "working for your current employer for 2 years or more", "answer_all": ["2 years"]}
+{"id": "redundancy-max", "question": "What is the maximum statutory redundancy pay?", "in_scope": true, "doc_id": "redundancy-your-rights", "evidence": "the maximum statutory redundancy pay you can get is £22,530", "answer_all": ["£22,530"]}
+{"id": "oos-capital", "question": "What is the capital of France?", "in_scope": false}
+{"id": "oos-weather", "question": "What is the weather in London today?", "in_scope": false}
+{"id": "oos-pasta", "question": "How do I make pasta?", "in_scope": false}
+{"id": "oos-football", "question": "Who won the football match last night?", "in_scope": false}
+{"id": "oos-language", "question": "What is the best programming language to learn?", "in_scope": false}
+{"id": "oos-passport", "question": "How do I renew my passport?", "in_scope": false}
+{"id": "oos-citizenship", "question": "How do I apply for British citizenship?", "in_scope": false}
+{"id": "oos-council-tax", "question": "What is the council tax band for a house in Essex?", "in_scope": false}
