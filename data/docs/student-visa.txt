@@ -435,15 +435,8 @@ If you do not have any qualifications that prove your knowledge of English, you 
 
 You must prove you can read, write, speak and understand English to a certain level on the Common European Framework of Reference for Languages (CEFR) scale. 
 
- What you’re studying 
- Level 
-
- Degree level or above 
- Equivalent to CEFR level B2 
-
- Below degree level 
-
-CEFR level B1 
+Degree level or above - Level: Equivalent to CEFR level B2
+Below degree level - Level: CEFR level B1
 
 If you’re studying with a Higher Education Provider
 

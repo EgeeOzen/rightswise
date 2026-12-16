@@ -162,17 +162,9 @@ How to work out a week’s pay
 
 A week’s pay is worked out according to the kind of hours someone works and how they’re paid for the hours. This includes full-time, part-time, term-time and casual workers.
 
- Working pattern 
- How a week’s pay is calculated 
-
- Regular hours and fixed pay (full- or part-time) 
- A worker’s pay for a week 
-
- Shift work with regular hours (full- or part-time) 
- The average number of weekly fixed hours a worker has worked in the previous 52 weeks, at their average hourly rate 
-
- Irregular-hours and part-year work 
- A worker’s average pay from the previous 52 weeks (only counting weeks in which they were paid) 
+Regular hours and fixed pay (full- or part-time) - How a week’s pay is calculated: A worker’s pay for a week
+Shift work with regular hours (full- or part-time) - How a week’s pay is calculated: The average number of weekly fixed hours a worker has worked in the previous 52 weeks, at their average hourly rate
+Irregular-hours and part-year work - How a week’s pay is calculated: A worker’s average pay from the previous 52 weeks (only counting weeks in which they were paid)
 
 Calculating average hourly or weekly rate
 

@@ -989,54 +989,12 @@ Jobs with different going rates
 
 For some jobs, the going rate for the Skilled Worker visa is different if you had a Tier 2 (General) visa. These going rates are based on a 37.5-hour working week.
 
- Occupation code for your Tier 2 (General) application 
- Occupation code for your current application 
- Going rate 
- 90% of going rate 
- 80% of going rate 
- 70% of going rate 
-
- 2113 Physical scientists 
- 2114 Physical scientists 
- £27,190 (£13.94 per hour) 
- £25,000 (£12.82 per hour) 
- £25,000 (£12.82 per hour) 
- £25,000 (£12.82 per hour) 
-
- 2119 Natural and social science professionals not classified elsewhere 
- 2119 Natural and social science professionals not classified elsewhere 
- £27,190 (£13.94 per hour) 
- £25,000 (£12.82 per hour) 
- £25,000 (£12.82 per hour) 
- £25,000 (£12.82 per hour) 
-
- 2119 Natural and social science professionals not classified elsewhere 
- 2162 Other researchers, unspecified discipline 
- £27,190 (£13.94 per hour) 
- £25,000 (£12.82 per hour) 
- £25,000 (£12.82 per hour) 
- £25,000 (£12.82 per hour) 
-
- 2311 Higher education teaching professionals 
- 2162 Other researchers, unspecified discipline 
- £30,940 (£15.87 per hour) 
- £27,840 (£14.28 per hour) 
- £25,000 (£12.82 per hour) 
- £25,000 (£12.82 per hour) 
-
- 2311 Higher education teaching professionals 
- 2311 Higher education teaching professionals 
- £30,940 (£15.87 per hour) 
- £27,840 (£14.28 per hour) 
- £25,000 (£12.82 per hour) 
- £25,000 (£12.82 per hour) 
-
- 2311 Higher education teaching professionals 
- 2322 Education managers 
- £30,940 (£15.87 per hour) 
- £27,840 (£14.28 per hour) 
- £25,000 (£12.82 per hour) 
- £25,000 (£12.82 per hour) 
+2113 Physical scientists - Occupation code for your current application: 2114 Physical scientists; Going rate: £27,190 (£13.94 per hour); 90% of going rate: £25,000 (£12.82 per hour); 80% of going rate: £25,000 (£12.82 per hour); 70% of going rate: £25,000 (£12.82 per hour)
+2119 Natural and social science professionals not classified elsewhere - Occupation code for your current application: 2119 Natural and social science professionals not classified elsewhere; Going rate: £27,190 (£13.94 per hour); 90% of going rate: £25,000 (£12.82 per hour); 80% of going rate: £25,000 (£12.82 per hour); 70% of going rate: £25,000 (£12.82 per hour)
+2119 Natural and social science professionals not classified elsewhere - Occupation code for your current application: 2162 Other researchers, unspecified discipline; Going rate: £27,190 (£13.94 per hour); 90% of going rate: £25,000 (£12.82 per hour); 80% of going rate: £25,000 (£12.82 per hour); 70% of going rate: £25,000 (£12.82 per hour)
+2311 Higher education teaching professionals - Occupation code for your current application: 2162 Other researchers, unspecified discipline; Going rate: £30,940 (£15.87 per hour); 90% of going rate: £27,840 (£14.28 per hour); 80% of going rate: £25,000 (£12.82 per hour); 70% of going rate: £25,000 (£12.82 per hour)
+2311 Higher education teaching professionals - Occupation code for your current application: 2311 Higher education teaching professionals; Going rate: £30,940 (£15.87 per hour); 90% of going rate: £27,840 (£14.28 per hour); 80% of going rate: £25,000 (£12.82 per hour); 70% of going rate: £25,000 (£12.82 per hour)
+2311 Higher education teaching professionals - Occupation code for your current application: 2322 Education managers; Going rate: £30,940 (£15.87 per hour); 90% of going rate: £27,840 (£14.28 per hour); 80% of going rate: £25,000 (£12.82 per hour); 70% of going rate: £25,000 (£12.82 per hour)
 
 If you’ve changed job or employer
 
