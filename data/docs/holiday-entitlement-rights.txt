@@ -1,7 +1,7 @@
 # Holiday entitlement
 Source: https://www.gov.uk/holiday-entitlement-rights
 Licence: Open Government Licence v3.0
-Fetched: 2026-12-12
+Fetched: 2026-12-18
 
 ## Entitlement
 Almost all people classed as workers are legally entitled to 5.6 weeks’ paid holiday a year (known as statutory leave entitlement or annual leave).

@@ -25,7 +25,18 @@ PAGES = [
     "statutory-sick-pay",
     "workplace-pensions",
     "redundancy-your-rights",
+    # Right to work (employee-facing)
+    "prove-right-to-work",
+    "evisa/view-evisa-get-share-code-prove-immigration-status",
+    # Healthcare and immigration
+    "healthcare-immigration-application",
+    # Working for yourself and tax
+    "working-for-yourself",
+    "national-insurance",
+    "self-assessment-tax-returns",
 ]
+# Output file names for slugs that contain '/' (default: '/' replaced by '-').
+FILENAMES = {"evisa/view-evisa-get-share-code-prove-immigration-status": "evisa-share-code"}
 OUT = Path(__file__).resolve().parents[1] / "data" / "docs"
 
 
@@ -90,12 +101,21 @@ def html_to_text(html: str) -> str:
 
 
 def fetch(slug: str) -> tuple[str, str]:
-    url = f"https://www.gov.uk/api/content/{slug}"
+    """Fetch a page. A slug 'guide/part' selects one part of a multi-part guide
+    (the content API redirects such slugs to the whole guide)."""
+    base, _, part_slug = slug.partition("/")
+    url = f"https://www.gov.uk/api/content/{base}"
     req = urllib.request.Request(url, headers={"User-Agent": "rightswise"})
     with urllib.request.urlopen(req, timeout=30) as resp:
         data = json.load(resp)
     details = data.get("details", {})
     chunks: list[str] = []
+    if part_slug:
+        match = [p for p in details.get("parts", []) if p.get("slug") == part_slug]
+        if not match:
+            raise ValueError(f"part {part_slug!r} not found in guide {base!r}")
+        part = match[0]
+        return part["title"], html_to_text(part["body"])
     if "parts" in details:
         for part in details["parts"]:
             chunks.append(f"## {part['title']}\n{html_to_text(part['body'])}")
@@ -113,7 +133,10 @@ def main() -> int:
             f"# {title}\nSource: https://www.gov.uk/{slug}\n"
             f"Licence: Open Government Licence v3.0\nFetched: {today}\n\n"
         )
-        (OUT / f"{slug}.txt").write_text(header + body, encoding="utf-8")
+        name = FILENAMES.get(slug, slug.replace("/", "-"))
+        if not body.strip():
+            raise ValueError(f"{slug}: empty body")
+        (OUT / f"{name}.txt").write_text(header + body, encoding="utf-8")
         print(f"saved {slug}: {len(body)} chars")
     return 0
 

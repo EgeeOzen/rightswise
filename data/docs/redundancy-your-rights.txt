@@ -1,7 +1,7 @@
 # Redundancy: your rights
 Source: https://www.gov.uk/redundancy-your-rights
 Licence: Open Government Licence v3.0
-Fetched: 2026-12-12
+Fetched: 2026-12-18
 
 ## Overview
 Redundancy is a form of dismissal from your job. It happens when employers need to reduce their workforce.

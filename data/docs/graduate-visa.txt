@@ -1,7 +1,7 @@
 # Graduate visa
 Source: https://www.gov.uk/graduate-visa
 Licence: Open Government Licence v3.0
-Fetched: 2026-12-12
+Fetched: 2026-12-18
 
 ## Overview
 A Graduate visa gives you permission to stay in the UK for at least 18 months after successfully completing an eligible course in the UK.

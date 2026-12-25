@@ -1,0 +1,157 @@
+[
+  {
+    "id": "student-work-hours",
+    "requires_topics": [
+      "student"
+    ],
+    "unless_topics": [
+      "graduate",
+      "skilled worker"
+    ],
+    "patterns": [
+      "\\bhours?\\b.*\\bwork|\\bwork.*\\bhours?\\b",
+      "\\bhow (much|many)\\b.*\\bwork",
+      "\\b(allowed|able|permitted) to work\\b|\\bcan i work\\b|\\bwork(ing)? (limit|restriction|rules?)",
+      "part[- ]time (job|work)|term[- ]?time|\\bholidays? work"
+    ],
+    "message": "These pages say that how much you may work on a Student visa depends on what you are studying and whether you are working in or out of term-time. They do not give a weekly limit in hours. You will be told what you can and cannot do on your visa, so check your visa documents and the Student visa page.",
+    "support": [
+      "how much depends on what you’re studying and whether you’re working in or out of term-time",
+      "you’ll be told what you can and cannot do on a Student visa"
+    ],
+    "links": [
+      {
+        "title": "Student visa (GOV.UK)",
+        "url": "https://www.gov.uk/student-visa"
+      }
+    ]
+  },
+  {
+    "id": "settlement",
+    "unless_topics": [
+      "healthcare surcharge",
+      "right to work"
+    ],
+    "patterns": [
+      "indefinite leave|\\bilr\\b|settlement|permanent residen|settle (in|down)|settled status"
+    ],
+    "message": "These pages do not explain how to get indefinite leave to remain (settlement), or whether time on a Student, Graduate or Skilled Worker visa counts towards it. The GOV.UK page on indefinite leave to remain covers that.",
+    "support": [],
+    "links": [
+      {
+        "title": "Indefinite leave to remain (GOV.UK)",
+        "url": "https://www.gov.uk/indefinite-leave-to-remain"
+      }
+    ]
+  },
+  {
+    "id": "citizenship",
+    "patterns": [
+      "citizenship|british citizen|naturalis|british passport"
+    ],
+    "message": "These pages do not explain how to become a British citizen. The only related point is that if you have a child while you are in the UK on a Student or Graduate visa, they do not automatically become a British citizen. The GOV.UK page on British citizenship covers how to apply.",
+    "support": [
+      "they do not automatically become a British citizen"
+    ],
+    "links": [
+      {
+        "title": "British citizenship (GOV.UK)",
+        "url": "https://www.gov.uk/british-citizenship"
+      }
+    ]
+  },
+  {
+    "id": "sponsored-jobs",
+    "patterns": [
+      "(find|get|search|look|apply).{0,25}(job|work|employer).{0,30}sponsor",
+      "sponsor\\w*.{0,20}(jobs?|vacanc\\w+|employers?|compan\\w+)\\b.{0,15}(list|register|hiring|offer)",
+      "which (employers|companies) (can|will|do) sponsor"
+    ],
+    "message": "These pages explain what you need for a Skilled Worker visa, but they do not list employers or jobs that offer sponsorship. GOV.UK publishes a register of licensed sponsors (workers) that shows which employers are approved to sponsor.",
+    "support": [],
+    "links": [
+      {
+        "title": "Register of licensed sponsors: workers (GOV.UK)",
+        "url": "https://www.gov.uk/government/publications/register-of-licensed-sponsors-workers"
+      },
+      {
+        "title": "Skilled Worker visa (GOV.UK)",
+        "url": "https://www.gov.uk/skilled-worker-visa"
+      }
+    ]
+  },
+  {
+    "id": "other-uk-services",
+    "patterns": [
+      "driving licen[cs]e|\\bpassport (renew|appl)|renew (my|a) passport|\\b(get|apply for|renew) (a |my )?passport|council tax|\\bdvla\\b"
+    ],
+    "unless_topics": [
+      "right to work",
+      "evisa"
+    ],
+    "message": "These pages are about visas and work rights. They do not explain driving licences, passports or council tax. GOV.UK has separate guides for them.",
+    "support": [],
+    "links": [
+      {
+        "title": "Driving and transport (GOV.UK)",
+        "url": "https://www.gov.uk/browse/driving"
+      },
+      {
+        "title": "Passports (GOV.UK)",
+        "url": "https://www.gov.uk/browse/abroad/passports"
+      }
+    ]
+  },
+  {
+    "id": "family-leave-pay",
+    "unless_topics": [
+      "pension",
+      "sick pay"
+    ],
+    "patterns": [
+      "matern|patern|\\badoption (pay|leave)|\\bshared parental|\\bparental (leave|pay)|neonatal"
+    ],
+    "message": "These pages do not cover maternity, paternity, adoption or shared parental pay and leave, so I cannot give the rates or the rules. The GOV.UK pages on each of them do.",
+    "support": [],
+    "links": [
+      {
+        "title": "Maternity pay and leave (GOV.UK)",
+        "url": "https://www.gov.uk/maternity-pay-leave"
+      },
+      {
+        "title": "Paternity pay and leave (GOV.UK)",
+        "url": "https://www.gov.uk/paternity-pay-leave"
+      },
+      {
+        "title": "Adoption pay and leave (GOV.UK)",
+        "url": "https://www.gov.uk/adoption-pay-leave"
+      },
+      {
+        "title": "Shared parental leave and pay (GOV.UK)",
+        "url": "https://www.gov.uk/shared-parental-leave-and-pay"
+      }
+    ]
+  },
+  {
+    "id": "benefits",
+    "unless_topics": [
+      "pension",
+      "sick pay"
+    ],
+    "patterns": [
+      "universal credit|\\bchild benefit|housing benefit|jobseeker"
+    ],
+    "message": "These pages do not cover Universal Credit or other benefits, so I cannot say what you could get. GOV.UK has a section on benefits.",
+    "support": [],
+    "links": [
+      {
+        "title": "Universal Credit (GOV.UK)",
+        "url": "https://www.gov.uk/universal-credit"
+      },
+      {
+        "title": "Benefits (GOV.UK)",
+        "url": "https://www.gov.uk/browse/benefits"
+      }
+    ]
+  }
+]
