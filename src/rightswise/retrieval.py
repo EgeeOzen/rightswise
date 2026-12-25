@@ -1,6 +1,7 @@
 """Retrieval: keyword search (BM25), embedding search and a hybrid of both.
 
-All retrievers share one method, ``search(query, k)``, which returns the k best chunks.
+All retrievers share one method, ``search(query, k, doc_ids=None)``, which returns the k best
+chunks. When ``doc_ids`` is given, only chunks of those documents can be returned (topic routing).
 """
 from __future__ import annotations
 
@@ -8,7 +9,7 @@ import math
 import zlib
 from collections import Counter, defaultdict
 from dataclasses import dataclass
-from typing import Protocol, Sequence
+from typing import Collection, Protocol, Sequence
 
 import numpy as np
 
@@ -23,10 +24,13 @@ class Hit:
 
 
 class Retriever(Protocol):
-    def search(self, query: str, k: int = 4) -> list[Hit]: ...
+    def search(self, query: str, k: int = 4, doc_ids: Collection[str] | None = None) -> list[Hit]: ...
 
 
-def _top_k(scores: np.ndarray, chunks: Sequence[Chunk], k: int) -> list[Hit]:
+def _top_k(scores: np.ndarray, chunks: Sequence[Chunk], k: int,
+           doc_ids: Collection[str] | None = None) -> list[Hit]:
+    if doc_ids is not None:  # push chunks of other documents to the bottom
+        scores = np.where([c.doc_id in doc_ids for c in chunks], scores, -1.0)
     order = np.argsort(-scores)[:k]
     return [Hit(chunks[i], float(scores[i])) for i in order if scores[i] > 0]
 
@@ -60,8 +64,8 @@ class BM25Retriever:
                     out[i] += self._idf[term] * freq * (self.k1 + 1) / (freq + norm)
         return out
 
-    def search(self, query: str, k: int = 4) -> list[Hit]:
-        return _top_k(self.scores(query), self.chunks, k)
+    def search(self, query: str, k: int = 4, doc_ids: Collection[str] | None = None) -> list[Hit]:
+        return _top_k(self.scores(query), self.chunks, k, doc_ids)
 
 
 # ---------------------------------------------------------------- embedding search
@@ -126,13 +130,13 @@ class DenseRetriever:
             except ImportError:
                 self._index = None
 
-    def search(self, query: str, k: int = 4) -> list[Hit]:
+    def search(self, query: str, k: int = 4, doc_ids: Collection[str] | None = None) -> list[Hit]:
         q = np.asarray(self.embedder.embed_query(query), dtype="float32").reshape(1, -1)
-        if self._index is not None:
+        if doc_ids is None and self._index is not None:
             scores, ids = self._index.search(q, min(k, len(self.chunks)))
             return [Hit(self.chunks[i], float(s)) for s, i in zip(scores[0], ids[0]) if i >= 0]
-        scores = (self.vectors @ q.T).ravel()
-        order = np.argsort(-scores)[:k]
+        scores = (self.vectors @ q.T).ravel()  # only 474-ish chunks: scoring all of them is cheap
+        order = [i for i in np.argsort(-scores) if doc_ids is None or self.chunks[i].doc_id in doc_ids][:k]
         return [Hit(self.chunks[i], float(scores[i])) for i in order]
 
 
@@ -147,11 +151,11 @@ class HybridRetriever:
         self.retrievers = list(retrievers)
         self.rrf_k, self.pool = rrf_k, pool
 
-    def search(self, query: str, k: int = 4) -> list[Hit]:
+    def search(self, query: str, k: int = 4, doc_ids: Collection[str] | None = None) -> list[Hit]:
         fused: dict[str, float] = defaultdict(float)
         chunks: dict[str, Chunk] = {}
         for retriever in self.retrievers:
-            for rank, hit in enumerate(retriever.search(query, self.pool), start=1):
+            for rank, hit in enumerate(retriever.search(query, self.pool, doc_ids), start=1):
                 fused[hit.chunk.chunk_id] += 1.0 / (self.rrf_k + rank)
                 chunks[hit.chunk.chunk_id] = hit.chunk
         ranked = sorted(fused.items(), key=lambda item: item[1], reverse=True)[:k]

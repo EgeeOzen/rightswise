@@ -7,7 +7,8 @@ STOPWORDS = frozenset(
     """a an the and or of to in on at for from by with is are was were be been being do does did
     how what when where which who whom whose why can could should would will may might must i you
     your yours my me we our they their it its this that these those as if than then there here
-    about into over under any some no not get gets got have has had""".split()
+    about into over under any some no not get gets got have has had someone anyone doe while also just
+    myself yourself himself herself ourselves themselves""".split()
 )
 
 _TOKEN = re.compile(r"\d+(?:,\d{3})*(?:\.\d+)?%?|[a-z]+")
