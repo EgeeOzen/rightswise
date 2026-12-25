@@ -34,6 +34,13 @@
   #result { margin-top: 24px; }
   .card { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 18px 20px; }
   .card.abstain { background: var(--warn-bg); border-color: var(--warn-line); }
+  .badge { display: inline-block; margin: 0 0 10px; padding: 2px 10px; font-size: .8rem; font-weight: 600;
+           border: 1px solid var(--warn-line); border-radius: 999px; }
+  .notes { margin: 12px 0 0; padding: 10px 12px; border-left: 4px solid var(--accent); background: var(--bg);
+           border-radius: 4px; font-size: .92rem; }
+  .notes p { margin: 0 0 4px; }
+  .fetched { color: var(--muted); font-size: .85rem; }
+  .links { margin: 8px 0 0; padding-left: 20px; }
   .answer p { margin: 0 0 10px; }
   .answer ul { margin: 4px 0 10px; padding-left: 22px; }
   h2 { margin: 18px 0 6px; font-size: .85rem; letter-spacing: .04em; text-transform: uppercase; color: var(--muted); }
@@ -61,6 +68,7 @@
   <footer>
     A personal project. Answers are passages copied from GOV.UK (Open Government Licence v3.0);
     when the pages do not cover a question, it says so instead of guessing.
+    Each source shows the date its page was fetched; check GOV.UK for anything newer.
   </footer>
 </main>
 <script>
@@ -69,6 +77,7 @@ const examples = [
   "How much does the Graduate visa cost?",
   "What is the minimum salary for a Skilled Worker visa?",
   "How much is Statutory Sick Pay per week?",
+  "How many hours can I work on a Student visa?",
   "What is the capital of France?"
 ];
 const form = document.getElementById("form"), input = document.getElementById("q"),
@@ -103,25 +112,51 @@ function renderAnswer(text) {
   return box;
 }
 
+// "2026-12-18" -> "18 December 2026"
+function niceDate(iso) {
+  const d = new Date(iso + "T00:00:00");
+  return isNaN(d) ? iso : d.toLocaleDateString("en-GB", {day: "numeric", month: "long", year: "numeric"});
+}
+
+function linkItem(text, url) {
+  const li = el("li");
+  const a = el("a", "", text);
+  a.href = url; a.target = "_blank"; a.rel = "noopener";
+  li.appendChild(a);
+  return li;
+}
+
+const BADGES = {known_gap: "Not covered by these pages", clarify: "Which visa?"};
+
 function show(data) {
   result.replaceChildren();
   const card = el("div", "card" + (data.abstained ? " abstain" : ""));
+  if (BADGES[data.status]) card.appendChild(el("p", "badge", BADGES[data.status]));
   if (data.abstained) {
     card.appendChild(el("p", "", data.answer));
+    if (data.links.length) {
+      card.appendChild(el("h2", "", "Useful GOV.UK pages"));
+      const ul = el("ul", "links");
+      for (const l of data.links) ul.appendChild(linkItem(l.title, l.url));
+      card.appendChild(ul);
+    }
   } else {
     card.appendChild(renderAnswer(data.answer));
+    if (data.notes.length) {
+      const box = el("div", "notes");
+      for (const n of data.notes) box.appendChild(el("p", "", n));
+      card.appendChild(box);
+    }
     card.appendChild(el("h2", "", "Sources"));
     const ol = el("ol", "sources");
     for (const s of data.sources) {
-      const li = el("li");
-      const a = el("a", "", `${s.title} – ${s.section}`);
-      a.href = s.url; a.target = "_blank"; a.rel = "noopener";
-      li.appendChild(a); ol.appendChild(li);
+      const li = linkItem(`${s.title} – ${s.section}`, s.url);
+      if (s.fetched) li.appendChild(el("span", "fetched", ` (page fetched ${niceDate(s.fetched)})`));
+      ol.appendChild(li);
     }
     card.appendChild(ol);
   }
   card.appendChild(el("p", "disclaimer", data.disclaimer));
-  card.appendChild(el("p", "meta", `Coverage score: ${data.coverage.toFixed(2)}`));
   result.appendChild(card);
 }
 
