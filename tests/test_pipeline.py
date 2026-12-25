@@ -2,7 +2,8 @@ from pathlib import Path
 
 import pytest
 
-from rightswise.answering import Answerer, passage_units
+from rightswise.answering import Answerer
+from rightswise.passages import split_units
 from rightswise.chunking import Document, build_chunks, make_chunks
 from rightswise.evaluation import check_items, load_items, retrieval_metrics
 from rightswise.retrieval import (BM25Retriever, DenseRetriever, HashingEmbedder,
@@ -50,8 +51,9 @@ def test_hybrid_combines_two_rankings(chunks):
 
 
 def test_passage_keeps_list_with_its_heading():
-    units = passage_units("A Graduate visa lasts for:\n2 years\n18 months\nOther text.")
-    assert units[0].startswith("A Graduate visa lasts for:") and "18 months" in units[0]
+    units = split_units(["A Graduate visa lasts for:", "2 years", "18 months", "Other text."])
+    assert units[0].text.startswith("A Graduate visa lasts for:") and "18 months" in units[0].text
+    assert units[1].text == "Other text."
 
 
 def test_answers_with_citation_and_abstains(chunks):
